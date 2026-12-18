@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #020617;
+    color: #f1f5f9;
+  }
+}
+
+@keyframes pulse-fast {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+}
+
+.animate-pulse-fast {
+  animation: pulse-fast 0.7s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Glowing current packet dash-offset animation */
+@keyframes packet-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Seamless moving chevron arrows (pattern repeats every 16px) */
+@keyframes chevron-glide {
+  from {
+    transform: translateX(-16px);
+  }
+  to {
+    transform: translateX(0px);
+  }
+}
+
+.flow-packets {
+  animation: packet-flow var(--flow-duration, 2.2s) linear infinite;
+}
+
+.flow-chevrons {
+  animation: chevron-glide var(--flow-duration, 2.2s) linear infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
